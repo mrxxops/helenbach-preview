@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HelenBach — студия машинной вышивки в Астрахани. Примеры работ и вышивка по индивидуальному заказу.">
+  <title>HelenBach — студия машинной вышивки в Астрахани</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="HelenBach, на главную"><img src="./assets/favicon.svg" alt="" width="34" height="34"><span>Helen<span class="brand-dot">Bach</span></span></a>
+      <nav class="navigation" aria-label="Основное меню">
+        <a href="#portfolio">Примеры работ</a><a href="#custom">Индивидуальный заказ</a><a href="#policy">Как мы работаем</a>
+      </nav>
+      <a class="button button-outline header-action" href="#custom">Посмотреть форму <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <p class="preview-notice" role="note">Демоверсия сайта HelenBach. Приём заявок здесь закрыт.</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span aria-hidden="true">✦</span> СТУДИЯ HELENBACH</div>
+          <h1 id="hero-title">Машинная<br>вышивка<br><em>в Астрахани</em></h1>
+          <p>Вышивка на одежде, аксессуарах и домашнем текстиле по вашей идее.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#portfolio">Посмотреть примеры <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#custom">Посмотреть форму</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="./assets/hero.jpg" alt="Вышитый букет сиреневых и кремовых цветов на льне в деревянных пяльцах" width="1200" height="800" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+    <section class="section wrap" id="portfolio" aria-labelledby="portfolio-title">
+      <h2 id="portfolio-title">Примеры работ</h2>
+      <p class="section-intro">На фото — иллюстрации для вдохновения.</p>
+      <div class="filters" aria-label="Фильтр по категории">
+        <button type="button" aria-pressed="true" data-filter="all">Все работы</button>
+        <button type="button" aria-pressed="false" data-filter="decor">Для дома</button>
+        <button type="button" aria-pressed="false" data-filter="clothes">Одежда</button>
+        <button type="button" aria-pressed="false" data-filter="accessories">Аксессуары</button>
+      </div>
+      <div class="products" id="products"></div>
+      <noscript>Для просмотра примеров и отправки заявок включите JavaScript.</noscript>
+    </section>
+    <section class="custom section" id="custom" aria-labelledby="custom-title">
+      <div class="wrap custom-inner">
+        <div>
+          <div class="eyebrow"><span aria-hidden="true">✦</span> ИНДИВИДУАЛЬНЫЙ ЗАКАЗ</div>
+          <h2 id="custom-title">Есть своя идея?</h2>
+          <p class="section-intro">Расскажите, что хотите вышить. Мы обсудим детали и предложим сроки и стоимость.</p>
+          <a class="text-link" href="#policy">Посмотреть порядок работы <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="request-form card" id="request-form" inert>
+          <h3 id="form-title">Заявка на вышивку</h3>
+          <div class="field-row">
+            <label>Имя <span aria-hidden="true">*</span><input name="name" autocomplete="name" placeholder="Как к вам обращаться" maxlength="100" required></label>
+            <label>Электронная почта <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="254" required></label>
+          </div>
+          <div class="field-row">
+            <label>Что нужно вышить <span aria-hidden="true">*</span><select name="item" required><option value="">Выберите изделие</option><option>Панно в пяльцах</option><option>Одежда</option><option>Аксессуар</option><option>Другое</option></select></label>
+            <label>Желаемый бюджет <input name="budget" inputmode="numeric" type="number" min="1" max="10000000" placeholder="Сумма в ₽"></label>
+          </div>
+          <label>Описание идеи <span aria-hidden="true">*</span><textarea name="description" rows="4" maxlength="3000" required placeholder="Сюжет, размер, цвета и к какой дате нужна вышивка"></textarea></label>
+          <label class="upload">Референс <input type="file" name="reference" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG или WebP до 5 МБ</small></label>
+          <label class="form-trap" aria-hidden="true">Сайт <input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="button button-primary" type="submit">Отправить заявку <span aria-hidden="true">→</span></button>
+          <p class="form-status" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap policy" id="policy" aria-labelledby="policy-title">
+      <div class="eyebrow"><span aria-hidden="true">✦</span> РЕГЛАМЕНТ РАБОТЫ</div>
+      <h2 id="policy-title">Как мы работаем</h2>
+      <div class="steps">
+        <article class="card"><span class="step-number">01</span><h3>Заявка</h3><p>Вы описываете идею и при желании прикладываете пример вышивки.</p></article>
+        <article class="card"><span class="step-number">02</span><h3>Согласование</h3><p>По почте обсуждаем материалы, эскиз, стоимость и ожидаемую дату готовности.</p></article>
+        <article class="card"><span class="step-number">03</span><h3>Вышивка</h3><p>Приступаем после согласования заказа и условий оплаты.</p></article>
+        <article class="card"><span class="step-number">04</span><h3>Получение</h3><p>Показываем готовую работу и передаём её согласованным способом.</p></article>
+      </div>
+      <div class="policy-details">
+        <details><summary>Сроки и оплата</summary><p>Для индивидуального заказа сроки и итоговая стоимость зависят от размера, сложности и материалов. Условия оплаты и доставки согласуем до начала работы.</p></details>
+        <details><summary>Правки к индивидуальному заказу</summary><p>Изменения проще внести на этапе эскиза. Если вышивка уже началась, отдельно согласуем, какие правки возможны и как они повлияют на стоимость и сроки.</p></details>
+        <details><summary>Доставка и уход</summary><p>Способ и стоимость доставки согласуем при подтверждении заявки. Рекомендации по уходу зависят от ткани и ниток и передаются вместе с работой.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner">
+    <a class="brand" href="#top"><img src="./assets/favicon.svg" alt="" width="30" height="30"><span>Helen<span class="brand-dot">Bach</span></span></a>
+    <p>Студия машинной вышивки в Астрахани</p>
+    <button class="text-link" id="footer-chat" type="button">Чат поддержки <span aria-hidden="true">↗</span></button>
+  </div></footer>
+  <dialog class="product-dialog card" aria-labelledby="product-title" id="product-dialog">
+    <button class="icon-button close-dialog" type="button" aria-label="Закрыть">×</button>
+    <img alt="" width="420" height="280">
+    <div class="dialog-copy">
+      <div class="eyebrow"></div>
+      <h2 id="product-title"></h2>
+      <p class="dialog-description"></p>
+    </div>
+  </dialog>
+  <aside class="chat-panel card" id="chat-panel" aria-label="Чат поддержки" hidden>
+    <div class="chat-header"><div><strong>Поддержка HelenBach</strong><small>Частые вопросы</small></div><button type="button" class="icon-button" aria-label="Закрыть чат" id="chat-close">×</button></div>
+    <div class="chat-messages" role="log" aria-live="polite"><p class="chat-bubble">Здравствуйте! Выберите вопрос, чтобы увидеть ответ.</p></div>
+    <div class="chat-suggestions" aria-label="Выберите вопрос"></div>
+    <a href="#custom" class="text-link chat-contact">Посмотреть форму <span aria-hidden="true">↗</span></a>
+  </aside>
+  <button class="button chat-toggle" id="chat-toggle" type="button" aria-controls="chat-panel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.9L4 20l1-4a8.5 8.5 0 1 1 15.5-4.5Z"/><path d="M8.2 11.8h.1m3.7 0h.1m3.7 0h.1" stroke-width="2.4" stroke-linecap="round"/></svg> <span>Поддержка</span>
+  </button>
+</body>
+</html>
