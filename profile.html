@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Мои заказы — HelenBach</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./profile.js"></script>
+</head>
+<body class="profile">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="HelenBach, на главную"><img src="/assets/favicon.svg" alt="" width="34" height="34"><span>Helen<span class="brand-dot">Bach</span></span></a>
+      <a class="button button-outline" id="profile-return" href="./#custom">Заказать вышивку</a>
+    </div>
+  </header>
+  <main class="profile-page section wrap">
+    <p id="profile-notice" class="profile-notice" role="status">Загружаем личный кабинет…</p>
+    <section class="profile-auth card" id="auth" aria-labelledby="auth-title" hidden>
+      <h1 id="auth-title">Личный кабинет</h1>
+      <p class="section-intro">Войдите, чтобы увидеть свои заказы. Новые заявки появятся здесь, если отправить их после входа.</p>
+      <div class="profile-tabs" aria-label="Действие с аккаунтом">
+        <button type="button" aria-pressed="true" data-auth="login">Вход</button>
+        <button type="button" aria-pressed="false" data-auth="register">Регистрация</button>
+      </div>
+      <form class="profile-form" id="auth-form">
+        <label id="registration-name" hidden>Имя <input name="name" autocomplete="name" maxlength="100"></label>
+        <label>Электронная почта <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Пароль <input name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required></label>
+        <small id="password-hint" hidden>От 10 до 128 символов.</small>
+        <button class="button button-primary" type="submit">Войти</button>
+        <p id="auth-error" class="form-status error" role="status" hidden></p>
+      </form>
+    </section>
+    <section id="dashboard" aria-labelledby="orders-title" hidden>
+      <div class="profile-heading">
+        <div>
+          <div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div>
+          <h1 id="orders-title">Мои заказы</h1>
+          <p id="account-identity" class="section-intro"></p>
+        </div>
+        <button type="button" class="button button-outline" id="profile-logout">Выйти</button>
+      </div>
+      <div class="orders-toolbar">
+        <div class="profile-tabs" aria-label="Фильтр заказов">
+          <button type="button" aria-pressed="true" data-orders="all">Все</button>
+          <button type="button" aria-pressed="false" data-orders="active">В работе</button>
+          <button type="button" aria-pressed="false" data-orders="finished">Завершённые</button>
+        </div>
+        <button type="button" class="text-link" id="refresh-orders">Обновить</button>
+      </div>
+      <div class="orders-list" id="orders-list"></div>
+      <template id="order-card">
+        <details class="order-card card">
+          <summary class="order-summary">
+            <div class="order-title"><h2></h2><p></p></div>
+            <span class="order-badge"></span>
+          </summary>
+          <div class="order-body">
+            <p class="order-description"></p>
+            <ol class="order-progress" aria-label="Этапы заказа"></ol>
+            <dl class="order-info"></dl>
+            <div class="order-history"><h3>История заказа</h3><ol></ol></div>
+          </div>
+        </details>
+      </template>
+    </section>
+  </main>
+</body>
+</html>
